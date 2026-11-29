@@ -1,0 +1,10 @@
+/* Design tokens + light/dark themes */
+:root {
+  --green: #075B3B; --dark: #06452F; --green2: #16834F; --saffron: #FFB629; --orange: #F58220;
+  --bg: #F4F7F2; --card: #FFFFFF; --text: #17251E; --muted: #68756C; --border: #E5EAE5; --soft: #EEF4EE;
+  --shadow: 0 4px 18px rgba(7, 91, 59, .10); --radius: 18px; color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #0D1813; --card: #15261F; --text: #EAF3EC; --muted: #9DB1A5; --border: #25392F; --soft: #1B3027;
+  --shadow: 0 4px 18px rgba(0, 0, 0, .45); color-scheme: dark;
+}

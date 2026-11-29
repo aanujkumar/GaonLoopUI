@@ -1,0 +1,33 @@
+// Common village needs -> where to get the solution. Action types: tel (call), to (page in app), ext (official website)
+const n = (id, icon, color, en, hi, dEn, dHi, actions) => ({ id, icon, color, en, hi, dEn, dHi, actions: actions.map(([type, val, aEn, aHi]) => ({ type, val, en: aEn, hi: aHi })) });
+
+export const NEEDS = [
+  n('emergency', '🚑', '#fde0dd', 'Medical emergency', 'मेडिकल इमरजेंसी', 'Call an ambulance first, then find the nearest clinic.', 'पहले एम्बुलेंस बुलाएँ, फिर पास का क्लिनिक देखें।',
+    [['tel', '108', 'Ambulance 108', 'एम्बुलेंस 108'], ['tel', '112', 'Emergency 112', 'इमरजेंसी 112'], ['to', '/health', 'Nearby clinics', 'पास के क्लिनिक']]),
+  n('blood', '🩸', '#fde0dd', 'Blood donor / urgent help', 'खून / जरूरी मदद', 'Post an urgent request. Nearby people are notified.', 'जरूरी अनुरोध डालें। आसपास के लोगों को सूचना मिलेगी।',
+    [['to', '/help?new=1', 'Post urgent request', 'जरूरी अनुरोध डालें'], ['to', '/help', 'See requests', 'अनुरोध देखें']]),
+  n('doctor', '🩺', '#d6f5e6', 'Doctor, medicine, vaccination', 'डॉक्टर, दवाई, टीकाकरण', 'Find clinics, Jan Aushadhi stores and vaccination camps.', 'क्लिनिक, जन औषधि केंद्र और टीकाकरण शिविर खोजें।',
+    [['to', '/health', 'Health services', 'स्वास्थ्य सेवाएँ'], ['to', '/directory', 'Local clinics', 'स्थानीय क्लिनिक']]),
+  n('job', '💼', '#ffe9d3', 'Find a job', 'नौकरी / काम खोजें', 'Apply to local jobs. The employer sees your mobile only when you apply.', 'स्थानीय नौकरी के लिए आवेदन करें। आपका मोबाइल सिर्फ आवेदन पर नियोक्ता को दिखेगा।',
+    [['to', '/jobs', 'Browse jobs', 'नौकरियाँ देखें']]),
+  n('hire', '👷', '#ffe9d3', 'Hire workers / post a job', 'मजदूर चाहिए / नौकरी डालें', 'Post a job. After admin approval villagers can apply.', 'नौकरी डालें। एडमिन की मंजूरी के बाद लोग आवेदन करेंगे।',
+    [['to', '/jobs?new=1', 'Post a job', 'नौकरी डालें']]),
+  n('tractor', '🚜', '#dcf5df', 'Tractor / farm machine on rent', 'ट्रैक्टर / मशीन किराये पर', 'Find rental services or post what you need.', 'किराये की सेवा खोजें या अपनी जरूरत पोस्ट करें।',
+    [['to', '/agriculture', 'Farm services', 'खेती सेवाएँ'], ['to', '/help?new=1', 'Post a need', 'जरूरत पोस्ट करें']]),
+  n('sell', '🛒', '#dcf5e6', 'Sell crop, cattle or items', 'फसल, पशु या सामान बेचें', 'List it in the marketplace. Buyers send a request; you decide who gets your number.', 'मार्केटप्लेस में डालें। खरीदार अनुरोध भेजेगा, आप तय करेंगे किसे नंबर दिखे।',
+    [['to', '/marketplace?new=1', 'Sell now', 'अभी बेचें'], ['to', '/marketplace', 'Buy', 'खरीदें']]),
+  n('kisan', '🌾', '#dcf5df', 'Farming advice & mandi price', 'खेती सलाह और मंडी भाव', 'Kisan Call Centre gives free expert advice.', 'किसान कॉल सेंटर मुफ्त विशेषज्ञ सलाह देता है।',
+    [['tel', '18001801551', 'Kisan Call Centre', 'किसान कॉल सेंटर'], ['to', '/agriculture', 'Mandi & services', 'मंडी और सेवाएँ']]),
+  n('problem', '🚧', '#ffe6d6', 'Road, water, light problem', 'सड़क, पानी, बिजली की समस्या', 'Report it with a photo. The admin team follows up.', 'फोटो के साथ शिकायत दर्ज करें। टीम फॉलो-अप करेगी।',
+    [['to', '/problems?new=1', 'Report problem', 'समस्या दर्ज करें'], ['to', '/problems', 'See reports', 'शिकायतें देखें']]),
+  n('school', '🎓', '#dcebfb', 'School, course, scholarship', 'स्कूल, कोर्स, छात्रवृत्ति', 'Find schools, courses and free classes nearby.', 'पास के स्कूल, कोर्स और मुफ्त कक्षाएँ खोजें।',
+    [['to', '/education', 'Education', 'शिक्षा']]),
+  n('women', '👩', '#f3e0fb', 'Women safety', 'महिला सुरक्षा', 'Women helpline is free and available 24x7.', 'महिला हेल्पलाइन मुफ्त और 24x7 उपलब्ध है।',
+    [['tel', '181', 'Women helpline 181', 'महिला हेल्पलाइन 181'], ['tel', '112', 'Emergency 112', 'इमरजेंसी 112']]),
+  n('child', '🧒', '#f3e0fb', 'Child in danger', 'बच्चे की सुरक्षा', 'Childline is free and available 24x7.', 'चाइल्डलाइन मुफ्त और 24x7 उपलब्ध है।',
+    [['tel', '1098', 'Childline 1098', 'चाइल्डलाइन 1098']]),
+  n('schemes', '📄', '#dde6fb', 'Government schemes', 'सरकारी योजनाएँ', 'Check eligibility on the official portals (verify details there).', 'पात्रता आधिकारिक पोर्टल पर देखें (जानकारी वहीं जाँचें)।',
+    [['ext', 'https://pmkisan.gov.in', 'PM-KISAN', 'पीएम-किसान'], ['ext', 'https://pmjay.gov.in', 'Ayushman Bharat', 'आयुष्मान भारत'], ['ext', 'https://eshram.gov.in', 'e-Shram', 'ई-श्रम']]),
+  n('events', '🎉', '#dde6fb', 'Events & community', 'कार्यक्रम और समुदाय', 'Melas, camps, sports and self-help groups.', 'मेले, शिविर, खेल और स्वयं सहायता समूह।',
+    [['to', '/community', 'Community', 'समुदाय']]),
+];
