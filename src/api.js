@@ -1,5 +1,7 @@
 // Tiny fetch wrapper for the Node API. Token is kept in localStorage.
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+// Normalize the deployment setting so joining it with `/api/...` never creates
+// a double slash (which Vercel redirects and can trip browser CORS handling).
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
 export const getToken = () => localStorage.getItem('gl_token');
 export const setToken = (t) => (t ? localStorage.setItem('gl_token', t) : localStorage.removeItem('gl_token'));
 
